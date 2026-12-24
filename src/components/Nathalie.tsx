@@ -9,8 +9,8 @@ export function Nathalie() {
   return (
     <section id="sobre" aria-labelledby="titulo-sobre" className="fundo-mata bg-mata py-20 text-branco lg:py-32">
       <Moldura>
-        <div className="grid gap-12 lg:grid-cols-[5fr_6fr] lg:items-center lg:gap-20">
-          <Janela espaco="nathalie" sizes="(max-width: 1024px) 100vw, 45vw" className="aspect-[4/5]" />
+        <div className="grid gap-12 md:grid-cols-[5fr_6fr] md:items-center lg:gap-20">
+          <Janela espaco="nathalie" sizes="(max-width: 767px) 100vw, 45vw" className="aspect-[4/5]" />
 
           <div data-revelar="">
             <h2 id="titulo-sobre" className="text-[clamp(2.6rem,5.2vw,4.7rem)]">
@@ -42,7 +42,7 @@ export function Nathalie() {
 
         <div
           id="vacinas"
-          className="mt-20 grid overflow-hidden rounded-[2rem] bg-broto text-mata lg:mt-32 lg:grid-cols-[6fr_5fr]"
+          className="mt-20 grid overflow-hidden rounded-[2rem] bg-broto text-mata lg:mt-32 md:grid-cols-[6fr_5fr]"
         >
           <div data-revelar="" className="flex flex-col items-start justify-center p-8 sm:p-12 lg:p-16">
             <h3 className="text-[clamp(2.4rem,4.6vw,4rem)]">Vacinação é com ela.</h3>
@@ -56,20 +56,20 @@ export function Nathalie() {
           </div>
           <Janela
             espaco="nathalieVacina"
-            sizes="(max-width: 1024px) 100vw, 45vw"
-            className="janela-reta aspect-square lg:aspect-auto lg:min-h-[34rem]"
+            sizes="(max-width: 767px) 100vw, 45vw"
+            className="janela-reta aspect-square md:aspect-auto md:min-h-[26rem] lg:min-h-[34rem]"
           />
         </div>
 
         <h3 data-revelar="" className="mt-20 max-w-[13em] text-[clamp(2.2rem,4.6vw,4rem)] lg:mt-32">
           E o carinho aparece em cada foto.
         </h3>
-        <div data-rolagem="passagem" className="mt-10 grid grid-cols-2 gap-4 lg:mt-14 lg:grid-cols-4 lg:gap-6">
+        <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4 lg:mt-14 lg:gap-6">
           <div className="col-span-2">
-            <Janela espaco="nathalieCarinho" sizes="(max-width: 1024px) 100vw, 45vw" className="aspect-[4/3] lg:aspect-auto lg:h-full" />
+            <Janela espaco="nathalieCarinho" sizes="(max-width: 767px) 100vw, 45vw" className="aspect-[4/3] md:aspect-auto md:h-full" />
           </div>
-          <Janela espaco="nathalieConsultorio" sizes="(max-width: 1024px) 50vw, 24vw" className="aspect-[3/4]" />
-          <Janela espaco="nathalieGolden" sizes="(max-width: 1024px) 50vw, 24vw" className="aspect-[3/4]" />
+          <Janela espaco="nathalieConsultorio" sizes="(max-width: 767px) 50vw, 24vw" className="aspect-[3/4]" />
+          <Janela espaco="nathalieGolden" sizes="(max-width: 767px) 50vw, 24vw" className="aspect-[3/4]" />
         </div>
 
         <figure data-revelar="" className="mt-12 lg:mt-16">

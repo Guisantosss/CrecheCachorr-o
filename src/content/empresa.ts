@@ -15,7 +15,6 @@
 
 export const EMPRESA = {
   nome: "Creche do Cachorrão",
-  categoria: "Clínica veterinária, creche e hotel para cães",
   responsavel: "Dra. Nathalie Borges",
   cargoResponsavel: "Médica veterinária",
   crmv: "23659",
@@ -26,7 +25,6 @@ export const EMPRESA = {
     cidade: "Canoas",
     uf: "RS",
     cep: "92200-300",
-    completo: "R. Primavera, 887, Rio Branco, Canoas - RS, 92200-300",
     curto: "R. Primavera, 887, Rio Branco, Canoas/RS",
   },
 

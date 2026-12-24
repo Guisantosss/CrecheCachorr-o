@@ -35,6 +35,14 @@ andou na tela e escreve esse valor, de 0 a 1, na variável `--p`. O que se move,
   no navegador. O carrossel continua, é lento e tem botão de pausa.
 - Sem JavaScript, a página aparece inteira.
 
+## Tamanhos de tela
+
+- Até 767 px: uma coluna. De 768 px em diante: foto e texto lado a lado. De 1024 px em diante: menu
+  completo e as cenas que ficam presas na tela.
+- `deitado:` (celular deitado) e `curto:` (celular em pé, de tela baixa) são atalhos criados em
+  `globals.css` para o que não cabe na altura.
+- O passo a passo só prende a tela quando há 608 px de altura. Abaixo disso ele rola como o resto.
+
 ## Decisões
 
 - **Cores e letra**: branco, o verde e o marrom da logo, dourado nas estrelas e um tom de mel.

@@ -7,7 +7,7 @@ export function Avaliacoes() {
 
   return (
     <section id="avaliacoes" aria-labelledby="titulo-avaliacoes" className="bg-mel py-20 lg:py-32">
-      <Moldura className="grid gap-12 lg:grid-cols-[2fr_3fr] lg:items-center lg:gap-20">
+      <Moldura className="grid gap-12 md:grid-cols-[2fr_3fr] md:items-center lg:gap-20">
         <div>
           <p
             aria-hidden="true"

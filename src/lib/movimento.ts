@@ -151,7 +151,11 @@ export function iniciarMovimento(): () => void {
       return copia;
     });
     fila.append(...copias);
-    carrossel.dataset.carrossel = "andando";
+    const botao = um("[data-pausar]");
+    const mostrarPausa = () => {
+      carrossel.dataset.carrossel = pausado ? "pausado" : "andando";
+      botao?.setAttribute("aria-label", pausado ? "Continuar o carrossel" : "Pausar o carrossel");
+    };
 
     let x = 0;
     let impulso = 0;
@@ -159,7 +163,7 @@ export function iniciarMovimento(): () => void {
     let instante = 0;
     let ultimaRolagem = scrollY;
     let dedo: number | null = null;
-    let pausado = false;
+    let pausado = carrossel.dataset.carrossel === "pausado";
     let visivel = false;
     let ciclo = 0;
     const medir = () => {
@@ -177,6 +181,7 @@ export function iniciarMovimento(): () => void {
       ciclo = visivel ? requestAnimationFrame(girar) : 0;
     };
     medir();
+    mostrarPausa();
     addEventListener("resize", medir, { signal });
     addEventListener(
       "scroll",
@@ -245,14 +250,12 @@ export function iniciarMovimento(): () => void {
       },
       { signal },
     );
-    const botao = um("[data-pausar]");
     botao?.addEventListener(
       "click",
       () => {
         pausado = !pausado;
         impulso = 0;
-        carrossel.dataset.carrossel = pausado ? "pausado" : "andando";
-        botao.setAttribute("aria-label", pausado ? "Continuar o carrossel" : "Pausar o carrossel");
+        mostrarPausa();
       },
       { signal },
     );

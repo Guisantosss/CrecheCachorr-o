@@ -57,15 +57,15 @@ export function Cabecalho() {
       <dialog data-menu aria-label="Menu" className="menu fundo-mata bg-mata text-branco">
         <div className="flex h-full flex-col px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-10">
           <div className="flex h-20 shrink-0 items-center justify-between">
-            <Image src="/img/logo-creche-clara.png" alt="Creche do Cachorrão" width={420} height={537} sizes="110px" className="mt-3 h-28 w-auto self-start" />
+            <Image src="/img/logo-creche-clara.png" alt="Creche do Cachorrão" width={420} height={537} sizes="110px" className="mt-3 h-28 w-auto self-start deitado:h-20" />
             <button type="button" aria-label="Fechar menu" className="-mr-2.5 grid size-11 cursor-pointer place-items-center">
               <X aria-hidden="true" />
             </button>
           </div>
-          <ul className="flex flex-1 flex-col justify-center gap-1">
+          <ul className="flex flex-1 flex-col justify-center gap-1 deitado:grid deitado:grid-cols-2 deitado:content-center">
             {NAVEGACAO.map((item, i) => (
               <li key={item.href} style={{ "--i": i } as React.CSSProperties}>
-                <a href={item.href} className="font-display block py-2.5 text-4xl font-semibold tracking-[-0.03em]">
+                <a href={item.href} className="font-display block py-2.5 text-4xl font-semibold tracking-[-0.03em] deitado:py-1.5 deitado:text-2xl">
                   {item.rotulo}
                 </a>
               </li>
@@ -74,7 +74,7 @@ export function Cabecalho() {
           <Botao href={linkWhatsapp(MENSAGENS.geral)} tom="claro" whatsapp>
             Falar no WhatsApp
           </Botao>
-          <p className="mt-4 text-center text-sm text-branco/70">
+          <p className="mt-4 text-center text-sm text-branco/70 deitado:hidden">
             {EMPRESA.horario.map((h) => (
               <span key={h.texto} className="block">
                 {h.texto}

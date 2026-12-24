@@ -45,7 +45,7 @@ export function Servicos() {
               data-destino="[data-palco]"
               className="servico"
             >
-              <Janela espaco={s.id} sizes="(max-width: 1024px) 100vw, 45vw" className="servico-foto aspect-square" />
+              <Janela espaco={s.id} sizes="(max-width: 767px) 100vw, 45vw" className="servico-foto aspect-square" />
 
               <div data-rolagem="passagem" className="foco">
                 <h2 className="text-[clamp(2.4rem,4.6vw,4rem)]">{s.nome}</h2>
@@ -65,8 +65,8 @@ export function Servicos() {
       </Moldura>
 
       <Moldura className="pt-20 pb-20 lg:pt-6 lg:pb-32">
-        <div className="fundo-mata grid overflow-hidden rounded-[2rem] bg-folha text-branco lg:grid-cols-[7fr_4fr]">
-          <div data-revelar="" className="flex flex-col items-start justify-center p-8 sm:p-12 lg:p-14">
+        <div className="fundo-mata grid overflow-hidden rounded-[2rem] bg-folha text-branco md:grid-cols-[7fr_4fr]">
+          <div data-revelar="" className="flex flex-col items-start justify-center p-6 min-[375px]:p-8 lg:p-14">
             <h2 className="text-3xl lg:text-[2.6rem]">{CUIDADOR.titulo}</h2>
             <p className="mt-4 max-w-[34rem] text-lg text-branco/90">{CUIDADOR.descricao}</p>
             <Botao href={linkWhatsapp(CUIDADOR.mensagem)} tom="claro" whatsapp className="mt-7">
@@ -74,8 +74,8 @@ export function Servicos() {
             </Botao>
           </div>
           {/* sem deslizar: as orelhas vão até a borda da foto */}
-          <div className="relative aspect-[4/5] lg:aspect-auto lg:min-h-[31rem]">
-            <Foto espaco="patioOrelhudo" sizes="(max-width: 1024px) 100vw, 35vw" className="object-top" />
+          <div className="relative aspect-[4/5] md:aspect-auto md:min-h-[24rem] lg:min-h-[31rem]">
+            <Foto espaco="patioOrelhudo" sizes="(max-width: 767px) 100vw, 35vw" className="object-top" />
           </div>
         </div>
       </Moldura>

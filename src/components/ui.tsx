@@ -27,7 +27,7 @@ export function Botao({
       {...externo(props.href)}
       {...props}
       className={cn(
-        "group inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full px-7 font-semibold transition-[background-color,color,transform] duration-300 ease-calmo active:scale-[0.98]",
+        "group inline-flex min-h-13 items-center justify-center gap-2.5 rounded-full px-5 min-[375px]:px-7 font-semibold transition-[background-color,color,transform] duration-300 ease-calmo active:scale-[0.98]",
         tom === "folha" ? "bg-folha text-branco hover:bg-mata" : "bg-broto text-mata hover:bg-branco",
         className,
       )}
@@ -66,7 +66,7 @@ export function PerfilInstagram({ href, className }: { href: string; className?:
       {...externo(href)}
       href={href}
       className={cn(
-        "inline-flex min-h-13 items-center gap-2.5 rounded-full border-[1.5px] border-current/35 px-6 font-semibold transition-colors duration-300 hover:border-current",
+        "inline-flex min-h-13 items-center gap-2.5 rounded-full border-[1.5px] border-current/35 px-4 min-[375px]:px-6 font-semibold transition-colors duration-300 hover:border-current",
         className,
       )}
     >

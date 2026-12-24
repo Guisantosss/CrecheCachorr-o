@@ -21,6 +21,11 @@
   --ease-camera: cubic-bezier(0.65, 0, 0.15, 1);
 }
 
+/* Celular deitado: tela larga e muito baixa */
+@custom-variant deitado (@media (max-width: 63.99rem) and (max-height: 30rem));
+/* Celular em pé, mas curto */
+@custom-variant curto (@media (max-width: 63.99rem) and (min-height: 30.01rem) and (max-height: 37rem));
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -248,13 +253,18 @@ html:not(.js) .so-com-js {
   display: grid;
   gap: 2rem;
 }
+@media (min-width: 768px) {
+  .servico {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+  }
+}
 @media (min-width: 1024px) {
   .servicos-lista {
     padding-block: 7rem 3rem;
   }
   .servico {
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
     gap: 6rem;
   }
 }
@@ -312,7 +322,7 @@ html:not(.js) .so-com-js {
   display: flex;
   width: max-content;
   gap: 1rem;
-  padding-inline: max(1.5rem, calc((100vw - 78rem) / 2 + 2.5rem));
+  padding-inline: max(1.5rem, calc(50% - 36.5rem));
 }
 .turma-foto {
   position: relative;
@@ -406,7 +416,8 @@ html:not(.js) .so-com-js {
     transform: rotate(90deg);
   }
 }
-@media (min-width: 1024px) {
+/* só prende a tela quando o conteúdo cabe nela */
+@media (min-width: 1024px) and (min-height: 38rem) {
   .anima .passos {
     height: 260svh;
     padding: 0;
@@ -421,7 +432,7 @@ html:not(.js) .so-com-js {
   }
   .anima .passos-lista {
     --andou: clamp(0, var(--p, 1) * 1.25 - 0.08, 1);
-    margin-top: 6.5rem;
+    margin-top: min(6.5rem, 14svh);
   }
 }
 
@@ -446,6 +457,10 @@ html:not(.js) .so-com-js {
 }
 .turma-janela:active {
   cursor: grabbing;
+}
+.turma-janela:focus-visible {
+  outline: 2px solid var(--color-broto);
+  outline-offset: -2px;
 }
 .turma-foto img {
   pointer-events: none;
@@ -479,6 +494,26 @@ html:not(.js) .so-com-js {
   }
   .historia-desenho {
     max-height: 70svh;
+  }
+}
+@media (max-width: 63.99rem) and (max-height: 37rem) {
+  .historia-desenho {
+    max-height: 32svh;
+  }
+}
+/* Celular deitado: o desenho vai para o lado do texto */
+@media (min-width: 40rem) and (max-width: 63.99rem) and (max-height: 30rem) {
+  .historia-cenas {
+    grid-template-columns: 3fr 2fr;
+    column-gap: 2rem;
+  }
+  .historia-desenho,
+  .anima .historia-desenho {
+    grid-row: auto;
+    max-height: 62svh;
+  }
+  .anima .historia-desenho {
+    grid-area: 1 / 2;
   }
 }
 .historia-promessa {
@@ -543,6 +578,11 @@ html:not(.js) .so-com-js {
   height: 7rem;
   margin-top: 0;
 }
+@media (max-width: 63.99rem) and (max-height: 30rem) {
+  .js .cabecalho:not([data-rolou]) .logo {
+    height: 5rem;
+  }
+}
 @media (min-width: 640px) {
   .js .cabecalho:not([data-rolou]) .barra {
     padding-inline: 1.75rem;
@@ -595,7 +635,7 @@ html:not(.js) .so-com-js {
     linear-gradient(to top, rgb(16 38 21 / 0.94) 14%, rgb(16 38 21 / 0.8) 36%, rgb(16 38 21 / 0) 62%),
     linear-gradient(to bottom, rgb(16 38 21 / 0.6), rgb(16 38 21 / 0) 8rem);
 }
-@media (min-width: 1024px) {
+@media (min-width: 1024px), (max-width: 63.99rem) and (max-height: 30rem) {
   .veu {
     background:
       linear-gradient(to right, rgb(16 38 21 / 0.88), rgb(16 38 21 / 0.74) 30%, rgb(16 38 21 / 0.34) 50%, rgb(16 38 21 / 0) 66%),

@@ -9,7 +9,7 @@ const PALAVRAS = TEXTO.split(" ");
 export function Frase() {
   return (
     <section aria-label="Por que tudo na mesma casa" className="bg-nevoa py-20 lg:py-32">
-      <Moldura className="grid items-center gap-12 lg:grid-cols-[7fr_5fr] lg:gap-20">
+      <Moldura className="grid items-center gap-12 md:grid-cols-[7fr_5fr] lg:gap-20">
         <p
           data-rolagem="leitura"
           style={{ "--n": PALAVRAS.length } as React.CSSProperties}
@@ -21,7 +21,7 @@ export function Frase() {
             </span>
           ))}
         </p>
-        <Janela espaco="nathalieAmigos" sizes="(max-width: 1024px) 100vw, 40vw" className="aspect-square" />
+        <Janela espaco="nathalieAmigos" sizes="(max-width: 767px) 100vw, 40vw" className="aspect-square" />
       </Moldura>
     </section>
   );

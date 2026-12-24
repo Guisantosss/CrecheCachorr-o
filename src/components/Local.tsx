@@ -24,14 +24,14 @@ export function Local() {
         <h2 id="titulo-local" data-revelar="" className="max-w-[12em] text-[clamp(2.6rem,7vw,6rem)]">
           Mais de 500 m² para ser cachorro.
         </h2>
-        <div data-rolagem="passagem" className="mt-12 grid grid-cols-2 gap-4 lg:mt-24 lg:grid-cols-3 lg:gap-6">
+        <div data-rolagem="passagem" className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:mt-24 lg:gap-6">
           {FOTOS.map(({ espaco, folga }, i) => (
             <div
               key={espaco}
               style={{ "--folga": `${folga}rem` } as React.CSSProperties}
-              className={i ? "coluna" : "coluna col-span-2 lg:col-span-1"}
+              className={i ? "coluna" : "coluna col-span-2 md:col-span-1"}
             >
-              <Janela espaco={espaco} sizes="(max-width: 1024px) 92vw, 34vw" className="aspect-[3/4]" />
+              <Janela espaco={espaco} sizes="(max-width: 767px) 92vw, 34vw" className="aspect-[3/4]" />
             </div>
           ))}
         </div>

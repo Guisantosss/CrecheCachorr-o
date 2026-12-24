@@ -16,13 +16,13 @@ export function Historia() {
         <Moldura className="historia-cenas">
           <h2
             id="titulo-historia"
-            className="cena max-w-[9em] text-[clamp(2.7rem,5.6vw,5.2rem)]"
+            className="cena max-w-[9em] text-[clamp(2.7rem,5.6vw,5.2rem)] deitado:text-[2.4rem]"
             style={{ "--de": -1, "--ate": 0.28 } as React.CSSProperties}
           >
             O Cachorrão do nome é o pai dela.
           </h2>
           <div
-            className="cena font-display space-y-[0.9em] text-[clamp(1.3rem,2.2vw,1.95rem)] leading-[1.28] font-medium tracking-[-0.02em]"
+            className="cena font-display space-y-[0.9em] text-[clamp(1.3rem,2.2vw,1.95rem)] deitado:text-base leading-[1.28] font-medium tracking-[-0.02em]"
             style={{ "--de": 0.34, "--ate": 0.64 } as React.CSSProperties}
           >
             <p>
