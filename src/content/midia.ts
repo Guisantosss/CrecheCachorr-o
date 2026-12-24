@@ -38,7 +38,7 @@ export const MIDIA = {
     alt: "Dra. Nathalie sorrindo para um cãozinho, com um cão cinza de peitoral rosa no colo",
   },
   nathalieVacina: {
-    src: "/img/nathalie-vacina.jpg",
+    src: "/img/nathalie-vacinacao.jpg",
     alt: "Dra. Nathalie de jaleco, luvas e estetoscópio, com um cãozinho preto no colo, ao lado da mesa de exame",
   },
   nathalieConsultorio: {
