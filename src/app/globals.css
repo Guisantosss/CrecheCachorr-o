@@ -1,0 +1,657 @@
+@import "tailwindcss";
+
+/* CRECHE DO CACHORRÃO
+   Branco de clínica, o verde e o marrom do logotipo. O dourado fica nas estrelas, e o mel, que vem dele, aquece dois trechos. */
+@theme {
+  --color-branco: #ffffff;
+  --color-nevoa: #f0f5ec;
+  --color-linha: #d8e2d0;
+  --color-folha: #41701f;
+  --color-broto: #cde5b5;
+  --color-mata: #15301b;
+  --color-mel: #f9e7bf;
+  --color-tinta: #24170f;
+  --color-tinta-2: #5b5149;
+  --color-estrela: #e9a820;
+
+  --font-display: var(--fonte-display), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--fonte-texto), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-calmo: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-camera: cubic-bezier(0.65, 0, 0.15, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-branco);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a,
+  button {
+    touch-action: manipulation;
+  }
+  :where(a, button):focus-visible {
+    outline: 2px solid var(--color-folha);
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+  .fundo-mata :where(a, button):focus-visible {
+    outline-color: var(--color-broto);
+  }
+  ::selection {
+    background: var(--color-broto);
+    color: var(--color-tinta);
+  }
+}
+
+/* ---------------------------------------------------------------- MOVIMENTO
+   Estados escondidos só existem com a classe .js no <html>: sem JavaScript,
+   a página aparece inteira. A lógica está em src/lib/movimento.ts. */
+
+/* Topo: a foto assenta devagar e as linhas do título sobem, uma vez, no carregamento */
+@keyframes subir-linha {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes abrir-foto {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes assentar-foto {
+  from {
+    transform: scale(1.12);
+  }
+}
+.linha {
+  display: block;
+  overflow: hidden;
+  /* folga para o til e as descendentes não serem cortados pela máscara */
+  padding: 0.12em 0.04em 0.14em;
+  margin: -0.12em -0.04em -0.14em;
+}
+.linha > span {
+  display: block;
+  animation: subir-linha 1.1s var(--ease-calmo) both;
+  animation-delay: var(--atraso, 0ms);
+}
+.surgir {
+  animation: surgir 0.9s var(--ease-calmo) both;
+  animation-delay: var(--atraso, 0ms);
+}
+.assentar-foto {
+  animation: assentar-foto 2.8s var(--ease-calmo) both;
+}
+
+/* Blocos que entram com a rolagem */
+.js [data-revelar] {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 0.9s var(--ease-calmo),
+    transform 0.9s var(--ease-calmo);
+  transition-delay: var(--atraso, 0ms);
+}
+.js [data-revelar="visivel"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* ROLAGEM
+   movimento.ts escreve em --p (0 a 1) quanto cada trecho já andou, com um leve
+   amortecimento. O que se move, e quanto, está todo aqui. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Banner: a foto se aproxima, o texto fica para trás e as bordas se recolhem */
+  .js .banner {
+    clip-path: inset(0 calc(var(--p, 0) * 3.5vw) round 0 0 calc(var(--p, 0) * 3.5rem) calc(var(--p, 0) * 3.5rem));
+  }
+  .js .banner-foto {
+    transform: translateY(calc(var(--p, 0) * 12%)) scale(calc(1 + var(--p, 0) * 0.12));
+    will-change: transform;
+  }
+  .js .banner-texto {
+    transform: translateY(calc(var(--p, 0) * 9rem));
+    opacity: calc(1 - var(--p, 0) * 1.7);
+  }
+
+  /* Frase: acende palavra por palavra */
+  .js .palavra {
+    opacity: calc(0.14 + 0.86 * clamp(0, (var(--p, 1) * (var(--n) + 4) - var(--i)) / 4, 1));
+  }
+
+  /* Janela: abre ao entrar, e a foto desliza por trás dela */
+  .js .janela {
+    --aberta: min(1, var(--p, 1) * 2.8);
+    clip-path: inset(calc((1 - var(--aberta)) * 16%) calc((1 - var(--aberta)) * 9%) round 2rem);
+  }
+  .js .janela-foto {
+    transform: translateY(calc((0.5 - var(--p, 0.5)) * 11%)) scale(calc(1.14 - var(--aberta) * 0.14));
+    will-change: transform;
+  }
+
+  /* Foto encostada na borda de um cartão: sem moldura própria */
+  .js .janela-reta {
+    clip-path: none;
+  }
+
+  @media (min-width: 1024px) {
+    /* Serviços: a foto que chega sobe inteira sobre a que sai */
+    .js .quadro {
+      clip-path: inset(calc((1 - var(--chega)) * 100%) 0 0 0);
+    }
+    .js .quadro-foto {
+      transform: translateY(calc((1 - var(--chega)) * 22% - var(--sai) * 14%)) scale(calc(1.12 - var(--chega) * 0.12 + var(--sai) * 0.04));
+      filter: brightness(calc(1 - var(--sai) * 0.35));
+      will-change: transform;
+    }
+    /* e o texto ganha força no meio da tela */
+    .js .foco {
+      --longe: max(var(--p, 0.5) - 0.5, 0.5 - var(--p, 0.5));
+      opacity: clamp(0.08, calc(1.5 - var(--longe) * 4.2), 1);
+    }
+    .js .foco:focus-within {
+      opacity: 1;
+    }
+    .js .coluna {
+      transform: translateY(calc((0.5 - var(--p, 0.5)) * var(--folga)));
+    }
+  }
+
+  /* História: três cenas em uma tela presa */
+  .js .historia {
+    height: 300svh;
+  }
+  .js .historia-palco {
+    --noite: clamp(0, (var(--p, 0) - 0.66) / 0.08, 1);
+    position: sticky;
+    top: 0;
+    display: grid;
+    height: 100svh;
+    align-items: center;
+    overflow: hidden;
+    padding-top: 5rem;
+    background: color-mix(in srgb, var(--color-mata) calc(var(--noite) * 100%), var(--color-broto));
+  }
+  .js .historia-cenas {
+    display: grid;
+    align-items: center;
+  }
+  .js .cena {
+    --entrou: clamp(0, (var(--p, 0) - var(--de)) / 0.07, 1);
+    --saiu: clamp(0, (var(--p, 0) - var(--ate)) / 0.06, 1);
+    grid-area: 1 / 1;
+    opacity: calc(var(--entrou) - var(--saiu));
+    transform: translateY(calc((1 - var(--entrou)) * 4rem - var(--saiu) * 4rem));
+  }
+  .js .historia-promessa {
+    color: var(--color-broto);
+  }
+  .js .historia-desenho {
+    grid-row: 2;
+    transform: scale(calc(0.8 + var(--p, 0) * 0.2));
+  }
+  @media (min-width: 1024px) {
+    .js .historia-desenho {
+      grid-area: 1 / 2;
+    }
+  }
+}
+.janela {
+  overflow: hidden;
+  border-radius: 2rem;
+}
+.janela-reta {
+  border-radius: 0;
+}
+/* Serviços: por padrão, cada um com a sua foto ao lado do texto. O quadro fixo,
+   em que uma foto sobe sobre a outra, só entra no computador com animação. */
+.servicos-quadros {
+  display: none;
+}
+.servicos-lista {
+  display: grid;
+  gap: 5rem;
+}
+.servico {
+  display: grid;
+  gap: 2rem;
+}
+@media (min-width: 1024px) {
+  .servicos-lista {
+    padding-block: 7rem 3rem;
+  }
+  .servico {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 6rem;
+  }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .js .servicos-grade {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+  }
+  .js .servicos-quadros {
+    display: block;
+  }
+  .js .servicos-lista {
+    display: block;
+    padding-block: 0;
+  }
+  .js .servico {
+    display: flex;
+    min-height: 100svh;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 4rem;
+  }
+  .js .servico-foto {
+    display: none;
+  }
+}
+/* A cor de fundo acompanha o serviço que chega */
+.servicos {
+  background: color-mix(
+    in srgb,
+    var(--color-mel) calc(var(--hotel, 0) * 100%),
+    color-mix(in srgb, var(--color-broto) calc(var(--creche, 0) * 100%), var(--color-branco))
+  );
+}
+/* sem JavaScript, fica só a primeira foto */
+:where(.quadro:not(:first-child)) {
+  clip-path: inset(100% 0 0 0);
+}
+.turma {
+  overflow: hidden;
+  padding-block: 5rem;
+}
+@media (min-width: 1024px) {
+  .turma {
+    padding-block: 7rem;
+  }
+}
+.turma-janela {
+  margin-top: 2.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.turma-fila {
+  display: flex;
+  width: max-content;
+  gap: 1rem;
+  padding-inline: max(1.5rem, calc((100vw - 78rem) / 2 + 2.5rem));
+}
+.turma-foto {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  width: min(68vw, 23rem);
+  flex: none;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background: var(--color-nevoa);
+}
+/* Passo a passo: --andou vai de 0 (primeiro passo) a 1 (último) */
+.passos {
+  padding-block: 5rem;
+}
+.passos-lista {
+  --andou: clamp(0, var(--q, 1) * 1.1, 1);
+  position: relative;
+  display: grid;
+  margin-top: 3rem;
+}
+.passo {
+  --ativo: clamp(0, (var(--andou) * var(--n) - var(--i)) * 5 + 1, 1);
+  --trecho: clamp(0, var(--andou) * var(--n) - var(--i), 1);
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 1.25rem;
+  padding-bottom: 3rem;
+}
+.passo:nth-last-child(2) {
+  padding-bottom: 0;
+}
+.passo:not(:nth-last-child(2))::before {
+  content: "";
+  position: absolute;
+  top: 4.5rem;
+  bottom: 0;
+  left: calc(2.25rem - 2px);
+  width: 4px;
+  background: linear-gradient(var(--color-broto) 0 0) top / 100% calc(var(--trecho) * 100%) no-repeat rgb(255 255 255 / 0.18);
+}
+.passo-numero {
+  display: grid;
+  width: 4.5rem;
+  height: 4.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-broto) calc(var(--ativo) * 100%), #3b5340);
+  color: color-mix(in srgb, var(--color-mata) calc(var(--ativo) * 100%), var(--color-branco));
+  font-size: 1.9rem;
+  font-weight: 600;
+  transform: scale(calc(0.86 + var(--ativo) * 0.14));
+}
+.passo-texto {
+  padding-top: 0.9rem;
+  opacity: calc(0.45 + var(--ativo) * 0.55);
+}
+.passos-patinha {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .passos {
+    padding-block: 8rem;
+  }
+  .passos-lista {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 7.5rem;
+  }
+  .passo {
+    display: block;
+    padding-bottom: 0;
+  }
+  .passo:not(:nth-last-child(2))::before {
+    top: calc(2.25rem - 2px);
+    bottom: auto;
+    left: 4.5rem;
+    width: calc(100% - 2.5rem);
+    height: 4px;
+    background-size: calc(var(--trecho) * 100%) 100%;
+    background-position: left;
+  }
+  .passo-texto {
+    padding-top: 1.5rem;
+  }
+  .passos-patinha {
+    position: absolute;
+    top: -3.4rem;
+    left: calc(1rem + var(--andou) * (75% + 1.5rem));
+    display: block;
+    transform: rotate(90deg);
+  }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .js .passos {
+    height: 260svh;
+    padding: 0;
+  }
+  .js .passos-palco {
+    position: sticky;
+    top: 0;
+    display: flex;
+    height: 100svh;
+    align-items: center;
+    padding-top: 4rem;
+  }
+  .js .passos-lista {
+    --andou: clamp(0, var(--p, 1) * 1.25 - 0.08, 1);
+    margin-top: 6.5rem;
+  }
+}
+
+/* Com o carrossel ligado, quem move a fila é o movimento.ts */
+.pausar {
+  display: none;
+}
+[data-carrossel="andando"] .pausar,
+[data-carrossel="pausado"] .pausar {
+  display: grid;
+}
+[data-carrossel="andando"] .quando-para,
+[data-carrossel="pausado"] .quando-anda {
+  display: none;
+}
+[data-carrossel="andando"] .turma-janela,
+[data-carrossel="pausado"] .turma-janela {
+  overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.turma-janela:active {
+  cursor: grabbing;
+}
+.turma-foto img {
+  pointer-events: none;
+}
+.mapa-foto {
+  transition: transform 1.2s var(--ease-calmo);
+}
+.mapa:hover .mapa-foto {
+  transform: scale(1.05);
+}
+/* Sem animação, a história é texto comum */
+.historia {
+  padding-block: 5rem;
+  background: var(--color-broto);
+}
+.historia-cenas {
+  display: grid;
+  gap: 2.5rem;
+}
+.historia-desenho {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 40svh;
+  margin-inline: auto;
+}
+@media (min-width: 1024px) {
+  .historia-cenas {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4rem;
+  }
+  .historia-desenho {
+    max-height: 70svh;
+  }
+}
+.historia-promessa {
+  color: var(--color-folha);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .js .historia {
+    padding-block: 0;
+  }
+}
+
+/* Cabeçalho: solto sobre a foto no topo; ao rolar, encolhe em uma barra arredondada */
+.menu-link {
+  white-space: nowrap;
+}
+.cabecalho {
+  padding: 0.75rem 0.75rem 0;
+  pointer-events: none;
+}
+.barra {
+  height: 4.25rem;
+  max-width: 74rem;
+  padding-inline: 1.5rem;
+  border-radius: 2.2rem;
+  background: rgb(255 255 255 / 0.94);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 14px 40px -18px rgb(21 48 27 / 0.45);
+  pointer-events: auto;
+  transition:
+    max-width 0.75s var(--ease-calmo),
+    height 0.75s var(--ease-calmo),
+    padding 0.75s var(--ease-calmo),
+    background-color 0.45s,
+    box-shadow 0.45s,
+    color 0.45s;
+}
+.logo {
+  display: grid;
+  flex: none;
+  grid-template-rows: 100%;
+  height: 3.75rem;
+  margin-top: 0.25rem;
+  transition:
+    height 0.75s var(--ease-calmo),
+    margin 0.75s var(--ease-calmo);
+}
+.logo > img {
+  grid-area: 1 / 1;
+  transition: opacity 0.45s;
+}
+.logo-claro {
+  opacity: 0;
+}
+.js .cabecalho:not([data-rolou]) .barra {
+  height: 5rem;
+  max-width: 78rem;
+  padding-inline: 0.75rem;
+  background: transparent;
+  backdrop-filter: none;
+  box-shadow: none;
+  color: var(--color-branco);
+}
+.js .cabecalho:not([data-rolou]) .logo {
+  height: 7rem;
+  margin-top: 0;
+}
+@media (min-width: 640px) {
+  .js .cabecalho:not([data-rolou]) .barra {
+    padding-inline: 1.75rem;
+  }
+}
+@media (min-width: 1280px) {
+  .js .cabecalho:not([data-rolou]) .barra {
+    padding-inline: 2.5rem;
+  }
+}
+@media (min-width: 1024px) {
+  .js .cabecalho:not([data-rolou]) .logo {
+    height: 8.6rem;
+  }
+}
+.js .cabecalho:not([data-rolou]) .logo-claro {
+  opacity: 1;
+}
+.js .cabecalho:not([data-rolou]) .logo-escuro {
+  opacity: 0;
+}
+.js .cabecalho:not([data-rolou]) :focus-visible {
+  outline-color: var(--color-broto);
+}
+
+/* Barra de rolagem na cor da marca */
+::-webkit-scrollbar {
+  width: 14px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-nevoa);
+}
+::-webkit-scrollbar-thumb {
+  border: 3px solid var(--color-nevoa);
+  border-radius: 99px;
+  background: var(--color-folha);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-mata);
+}
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--color-folha) var(--color-nevoa);
+  }
+}
+
+/* Véu do topo: escurece só onde há texto e deixa os rostos limpos */
+.veu {
+  background:
+    linear-gradient(to top, rgb(16 38 21 / 0.94) 14%, rgb(16 38 21 / 0.8) 36%, rgb(16 38 21 / 0) 62%),
+    linear-gradient(to bottom, rgb(16 38 21 / 0.6), rgb(16 38 21 / 0) 8rem);
+}
+@media (min-width: 1024px) {
+  .veu {
+    background:
+      linear-gradient(to right, rgb(16 38 21 / 0.88), rgb(16 38 21 / 0.74) 30%, rgb(16 38 21 / 0.34) 50%, rgb(16 38 21 / 0) 66%),
+      linear-gradient(to bottom, rgb(16 38 21 / 0.72), rgb(16 38 21 / 0) 11rem);
+  }
+}
+.menu-link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size 0.45s var(--ease-calmo);
+}
+.menu-link:hover,
+.menu-link[aria-current] {
+  background-size: 100% 1.5px;
+}
+
+/* Menu do celular: <dialog> nativo cuida do foco, do Esc e do fundo */
+.menu {
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  overscroll-behavior: contain;
+}
+.menu[open] {
+  animation: abrir-foto 0.6s var(--ease-camera) both;
+}
+.menu[open] li {
+  animation: surgir 0.6s var(--ease-calmo) both;
+  animation-delay: calc(180ms + var(--i) * 55ms);
+}
+
+.flutuante {
+  transition:
+    opacity 0.35s,
+    transform 0.35s var(--ease-calmo),
+    visibility 0.35s;
+}
+.js .flutuante:not([data-visivel]) {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js [data-revelar] {
+    opacity: 1;
+    transform: none;
+  }
+}

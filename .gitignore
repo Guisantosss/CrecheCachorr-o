@@ -1,0 +1,9 @@
+node_modules/
+.next/
+out/
+# geradas a partir de imagens/ por scripts/imagens.mjs
+public/img/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+.DS_Store
