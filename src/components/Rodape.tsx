@@ -9,11 +9,20 @@ export function Rodape() {
     <footer className="fundo-mata bg-mata pt-14 pb-[max(6rem,env(safe-area-inset-bottom))] text-branco lg:pb-14">
       <Moldura className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
         <Image src="/img/logo-creche-clara.png" alt="Creche do Cachorrão" width={420} height={537} sizes="180px" className="h-52 w-auto self-start" />
-        <p className="text-branco/75">
-          Clínica veterinária, creche e hotel para cães
-          <br />
-          {EMPRESA.endereco.curto}
-        </p>
+        <div className="text-branco/75">
+          <p>
+            Clínica veterinária, creche e hotel para cães
+            <br />
+            {EMPRESA.endereco.curto}
+          </p>
+          <button
+            type="button"
+            data-animacao
+            className="so-com-js mt-3 min-h-11 cursor-pointer text-sm underline decoration-branco/40 underline-offset-4 hover:text-branco"
+          >
+            Desligar animações
+          </button>
+        </div>
         <ul className="grid gap-1">
           <li>
             <LinkTexto href={linkWhatsapp(MENSAGENS.geral)} className="gap-3">

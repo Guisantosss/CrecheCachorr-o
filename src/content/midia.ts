@@ -45,9 +45,9 @@ export const MIDIA = {
     src: "/img/nathalie-consultorio.jpg",
     alt: "Dra. Nathalie Borges de jaleco e estetoscópio, com um spitz branco no colo, no consultório com os diplomas na parede",
   },
-  nathalieJaleco: {
-    src: "/img/nathalie-jaleco.jpg",
-    alt: "Dra. Nathalie sorrindo, de jaleco branco e estetoscópio no pescoço",
+  nathalieGolden: {
+    src: "/img/nathalie-golden.jpg",
+    alt: "Dra. Nathalie de jaleco, sorrindo agachada atrás de um golden sentado de língua para fora",
   },
   convite: {
     src: "/img/convite-turma.jpg",

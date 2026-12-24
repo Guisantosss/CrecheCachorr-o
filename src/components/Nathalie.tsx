@@ -69,7 +69,7 @@ export function Nathalie() {
             <Janela espaco="nathalieCarinho" sizes="(max-width: 1024px) 100vw, 45vw" className="aspect-[4/3] lg:aspect-auto lg:h-full" />
           </div>
           <Janela espaco="nathalieConsultorio" sizes="(max-width: 1024px) 50vw, 24vw" className="aspect-[3/4]" />
-          <Janela espaco="nathalieJaleco" sizes="(max-width: 1024px) 50vw, 24vw" className="aspect-[3/4]" />
+          <Janela espaco="nathalieGolden" sizes="(max-width: 1024px) 50vw, 24vw" className="aspect-[3/4]" />
         </div>
 
         <figure data-revelar="" className="mt-12 lg:mt-16">

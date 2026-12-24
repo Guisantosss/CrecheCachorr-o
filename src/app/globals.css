@@ -66,7 +66,11 @@
 
 /* ---------------------------------------------------------------- MOVIMENTO
    Estados escondidos só existem com a classe .js no <html>: sem JavaScript,
-   a página aparece inteira. A lógica está em src/lib/movimento.ts. */
+   a página aparece inteira. O movimento da rolagem depende da classe .anima, que
+   o botão do rodapé tira e põe. A lógica está em src/lib/movimento.ts. */
+html:not(.js) .so-com-js {
+  display: none;
+}
 
 /* Topo: a foto assenta devagar e as linhas do título sobem, uma vez, no carregamento */
 @keyframes subir-linha {
@@ -130,100 +134,98 @@
 /* ROLAGEM
    movimento.ts escreve em --p (0 a 1) quanto cada trecho já andou, com um leve
    amortecimento. O que se move, e quanto, está todo aqui. */
-@media (prefers-reduced-motion: no-preference) {
-  /* Banner: a foto se aproxima, o texto fica para trás e as bordas se recolhem */
-  .js .banner {
-    clip-path: inset(0 calc(var(--p, 0) * 3.5vw) round 0 0 calc(var(--p, 0) * 3.5rem) calc(var(--p, 0) * 3.5rem));
+/* Banner: a foto se aproxima, o texto fica para trás e as bordas se recolhem */
+.anima .banner {
+  clip-path: inset(0 calc(var(--p, 0) * 3.5vw) round 0 0 calc(var(--p, 0) * 3.5rem) calc(var(--p, 0) * 3.5rem));
+}
+.anima .banner-foto {
+  transform: translateY(calc(var(--p, 0) * 12%)) scale(calc(1 + var(--p, 0) * 0.12));
+  will-change: transform;
+}
+.anima .banner-texto {
+  transform: translateY(calc(var(--p, 0) * 9rem));
+  opacity: calc(1 - var(--p, 0) * 1.7);
+}
+
+/* Frase: acende palavra por palavra */
+.anima .palavra {
+  opacity: calc(0.14 + 0.86 * clamp(0, (var(--p, 1) * (var(--n) + 4) - var(--i)) / 4, 1));
+}
+
+/* Janela: abre ao entrar, e a foto desliza por trás dela */
+.anima .janela {
+  --aberta: min(1, var(--p, 1) * 2.8);
+  clip-path: inset(calc((1 - var(--aberta)) * 16%) calc((1 - var(--aberta)) * 9%) round 2rem);
+}
+.anima .janela-foto {
+  transform: translateY(calc((0.5 - var(--p, 0.5)) * 11%)) scale(calc(1.14 - var(--aberta) * 0.14));
+  will-change: transform;
+}
+
+/* Foto encostada na borda de um cartão: sem moldura própria */
+.anima .janela-reta {
+  clip-path: none;
+}
+
+@media (min-width: 1024px) {
+  /* Serviços: a foto que chega sobe inteira sobre a que sai */
+  .anima .quadro {
+    clip-path: inset(calc((1 - var(--chega)) * 100%) 0 0 0);
   }
-  .js .banner-foto {
-    transform: translateY(calc(var(--p, 0) * 12%)) scale(calc(1 + var(--p, 0) * 0.12));
+  .anima .quadro-foto {
+    transform: translateY(calc((1 - var(--chega)) * 22% - var(--sai) * 14%)) scale(calc(1.12 - var(--chega) * 0.12 + var(--sai) * 0.04));
+    filter: brightness(calc(1 - var(--sai) * 0.35));
     will-change: transform;
   }
-  .js .banner-texto {
-    transform: translateY(calc(var(--p, 0) * 9rem));
-    opacity: calc(1 - var(--p, 0) * 1.7);
+  /* e o texto ganha força no meio da tela */
+  .anima .foco {
+    --longe: max(var(--p, 0.5) - 0.5, 0.5 - var(--p, 0.5));
+    opacity: clamp(0.08, calc(1.5 - var(--longe) * 4.2), 1);
   }
+  .anima .foco:focus-within {
+    opacity: 1;
+  }
+  .anima .coluna {
+    transform: translateY(calc((0.5 - var(--p, 0.5)) * var(--folga)));
+  }
+}
 
-  /* Frase: acende palavra por palavra */
-  .js .palavra {
-    opacity: calc(0.14 + 0.86 * clamp(0, (var(--p, 1) * (var(--n) + 4) - var(--i)) / 4, 1));
-  }
-
-  /* Janela: abre ao entrar, e a foto desliza por trás dela */
-  .js .janela {
-    --aberta: min(1, var(--p, 1) * 2.8);
-    clip-path: inset(calc((1 - var(--aberta)) * 16%) calc((1 - var(--aberta)) * 9%) round 2rem);
-  }
-  .js .janela-foto {
-    transform: translateY(calc((0.5 - var(--p, 0.5)) * 11%)) scale(calc(1.14 - var(--aberta) * 0.14));
-    will-change: transform;
-  }
-
-  /* Foto encostada na borda de um cartão: sem moldura própria */
-  .js .janela-reta {
-    clip-path: none;
-  }
-
-  @media (min-width: 1024px) {
-    /* Serviços: a foto que chega sobe inteira sobre a que sai */
-    .js .quadro {
-      clip-path: inset(calc((1 - var(--chega)) * 100%) 0 0 0);
-    }
-    .js .quadro-foto {
-      transform: translateY(calc((1 - var(--chega)) * 22% - var(--sai) * 14%)) scale(calc(1.12 - var(--chega) * 0.12 + var(--sai) * 0.04));
-      filter: brightness(calc(1 - var(--sai) * 0.35));
-      will-change: transform;
-    }
-    /* e o texto ganha força no meio da tela */
-    .js .foco {
-      --longe: max(var(--p, 0.5) - 0.5, 0.5 - var(--p, 0.5));
-      opacity: clamp(0.08, calc(1.5 - var(--longe) * 4.2), 1);
-    }
-    .js .foco:focus-within {
-      opacity: 1;
-    }
-    .js .coluna {
-      transform: translateY(calc((0.5 - var(--p, 0.5)) * var(--folga)));
-    }
-  }
-
-  /* História: três cenas em uma tela presa */
-  .js .historia {
-    height: 300svh;
-  }
-  .js .historia-palco {
-    --noite: clamp(0, (var(--p, 0) - 0.66) / 0.08, 1);
-    position: sticky;
-    top: 0;
-    display: grid;
-    height: 100svh;
-    align-items: center;
-    overflow: hidden;
-    padding-top: 5rem;
-    background: color-mix(in srgb, var(--color-mata) calc(var(--noite) * 100%), var(--color-broto));
-  }
-  .js .historia-cenas {
-    display: grid;
-    align-items: center;
-  }
-  .js .cena {
-    --entrou: clamp(0, (var(--p, 0) - var(--de)) / 0.07, 1);
-    --saiu: clamp(0, (var(--p, 0) - var(--ate)) / 0.06, 1);
-    grid-area: 1 / 1;
-    opacity: calc(var(--entrou) - var(--saiu));
-    transform: translateY(calc((1 - var(--entrou)) * 4rem - var(--saiu) * 4rem));
-  }
-  .js .historia-promessa {
-    color: var(--color-broto);
-  }
-  .js .historia-desenho {
-    grid-row: 2;
-    transform: scale(calc(0.8 + var(--p, 0) * 0.2));
-  }
-  @media (min-width: 1024px) {
-    .js .historia-desenho {
-      grid-area: 1 / 2;
-    }
+/* História: três cenas em uma tela presa */
+.anima .historia {
+  height: 300svh;
+}
+.anima .historia-palco {
+  --noite: clamp(0, (var(--p, 0) - 0.66) / 0.08, 1);
+  position: sticky;
+  top: 0;
+  display: grid;
+  height: 100svh;
+  align-items: center;
+  overflow: hidden;
+  padding-top: 5rem;
+  background: color-mix(in srgb, var(--color-mata) calc(var(--noite) * 100%), var(--color-broto));
+}
+.anima .historia-cenas {
+  display: grid;
+  align-items: center;
+}
+.anima .cena {
+  --entrou: clamp(0, (var(--p, 0) - var(--de)) / 0.07, 1);
+  --saiu: clamp(0, (var(--p, 0) - var(--ate)) / 0.06, 1);
+  grid-area: 1 / 1;
+  opacity: calc(var(--entrou) - var(--saiu));
+  transform: translateY(calc((1 - var(--entrou)) * 4rem - var(--saiu) * 4rem));
+}
+.anima .historia-promessa {
+  color: var(--color-broto);
+}
+.anima .historia-desenho {
+  grid-row: 2;
+  transform: scale(calc(0.8 + var(--p, 0) * 0.2));
+}
+@media (min-width: 1024px) {
+  .anima .historia-desenho {
+    grid-area: 1 / 2;
   }
 }
 .janela {
@@ -256,27 +258,27 @@
     gap: 6rem;
   }
 }
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .js .servicos-grade {
+@media (min-width: 1024px) {
+  .anima .servicos-grade {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 6rem;
   }
-  .js .servicos-quadros {
+  .anima .servicos-quadros {
     display: block;
   }
-  .js .servicos-lista {
+  .anima .servicos-lista {
     display: block;
     padding-block: 0;
   }
-  .js .servico {
+  .anima .servico {
     display: flex;
     min-height: 100svh;
     flex-direction: column;
     justify-content: center;
     padding-top: 4rem;
   }
-  .js .servico-foto {
+  .anima .servico-foto {
     display: none;
   }
 }
@@ -404,12 +406,12 @@
     transform: rotate(90deg);
   }
 }
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .js .passos {
+@media (min-width: 1024px) {
+  .anima .passos {
     height: 260svh;
     padding: 0;
   }
-  .js .passos-palco {
+  .anima .passos-palco {
     position: sticky;
     top: 0;
     display: flex;
@@ -417,7 +419,7 @@
     align-items: center;
     padding-top: 4rem;
   }
-  .js .passos-lista {
+  .anima .passos-lista {
     --andou: clamp(0, var(--p, 1) * 1.25 - 0.08, 1);
     margin-top: 6.5rem;
   }
@@ -482,10 +484,8 @@
 .historia-promessa {
   color: var(--color-folha);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .js .historia {
-    padding-block: 0;
-  }
+.anima .historia {
+  padding-block: 0;
 }
 
 /* Cabeçalho: solto sobre a foto no topo; ao rolar, encolhe em uma barra arredondada */
@@ -640,18 +640,17 @@
   transform: translateY(12px);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-  .js [data-revelar] {
-    opacity: 1;
-    transform: none;
-  }
+/* Animações desligadas pelo visitante, no botão do rodapé */
+.js:not(.anima) {
+  scroll-behavior: auto;
+}
+.js:not(.anima) *,
+.js:not(.anima) *::before,
+.js:not(.anima) *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.js:not(.anima) [data-revelar] {
+  opacity: 1;
+  transform: none;
 }

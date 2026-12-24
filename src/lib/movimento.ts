@@ -7,7 +7,10 @@ export function iniciarMovimento(): () => void {
   const fim = new AbortController();
   const { signal } = fim;
   const observadores: IntersectionObserver[] = [];
-  const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // A classe .anima vem do layout; o botão do rodapé tira e põe.
+  // A preferência do sistema não desliga nada: no Windows ela costuma vir
+  // desligada por desempenho, e o site chegava parado para quem não pediu isso.
+  const calmo = !document.documentElement.classList.contains("anima");
 
   const um = <T extends HTMLElement>(s: string) => document.querySelector<T>(s);
   const todos = <T extends HTMLElement>(s: string) => [...document.querySelectorAll<T>(s)];
@@ -136,8 +139,8 @@ export function iniciarMovimento(): () => void {
   agendar();
 
   // Carrossel da turma: anda sozinho, acelera com a rolagem e aceita arrastar.
-  // Roda também com as animações do sistema desligadas, sem o empurrão da
-  // rolagem: por isso o botão de pausa está sempre à vista.
+  // Roda também com as animações desligadas, sem o empurrão da rolagem: por
+  // isso o botão de pausa está sempre à vista.
   // Uma cópia da fila emenda o fim no começo.
   const carrossel = um("[data-carrossel]");
   const fila = um("[data-fila]");
@@ -300,5 +303,6 @@ export function iniciarMovimento(): () => void {
     fim.abort();
     cancelAnimationFrame(quadro);
     observadores.forEach((o) => o.disconnect());
+    trilhas.forEach((t) => t.destino.style.removeProperty(t.variavel));
   };
 }

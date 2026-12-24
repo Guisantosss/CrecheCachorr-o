@@ -67,12 +67,14 @@ export const viewport: Viewport = {
   colorScheme: "light",
 };
 
+const LIGAR_ANIMACAO = `(function(c){c.add("js");try{if(localStorage.getItem("animacao")==="desligada")return}catch(e){}c.add("anima")})(document.documentElement.classList)`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className={`${fonteDisplay.variable} ${fonteTexto.variable}`} suppressHydrationWarning>
       <body>
-        {/* Liga os estados de animação antes da primeira pintura. */}
-        <script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js")' }} />
+        {/* Liga os estados de animação antes da primeira pintura, a não ser que o visitante tenha desligado no rodapé. */}
+        <script dangerouslySetInnerHTML={{ __html: LIGAR_ANIMACAO }} />
 
         <a
           href="#inicio"

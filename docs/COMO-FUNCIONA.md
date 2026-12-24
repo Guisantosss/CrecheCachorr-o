@@ -30,8 +30,9 @@ Os componentes são HTML com atributos `data-*`. `src/lib/movimento.ts` mede qua
 andou na tela e escreve esse valor, de 0 a 1, na variável `--p`. O que se move, e quanto, está em
 `src/app/globals.css`.
 
-- Quem desliga as animações no computador ou no celular vê a página parada, com tudo no lugar.
-  A exceção é o carrossel, que é lento e tem botão de pausa.
+- As animações rodam para todo mundo, mesmo com os efeitos desligados no Windows ou no celular.
+  Quem se incomoda com movimento usa **Desligar animações**, no rodapé, e a escolha fica guardada
+  no navegador. O carrossel continua, é lento e tem botão de pausa.
 - Sem JavaScript, a página aparece inteira.
 
 ## Decisões
