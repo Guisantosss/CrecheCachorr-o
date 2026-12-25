@@ -19,6 +19,17 @@ export const EMPRESA = {
   cargoResponsavel: "Médica veterinária",
   crmv: "23659",
 
+  /** Aparecem na página de privacidade quando preenchidos. Copie do cartão do CNPJ. */
+  juridico: { razaoSocial: "", cnpj: "" },
+
+  /** Quem guarda o site no ar, citado na página de privacidade. A Cloudflare define CF_PAGES ao montar. */
+  hospedagem: process.env.CF_PAGES
+    ? { nome: "Cloudflare Pages", politica: "https://www.cloudflare.com/pt-br/privacypolicy/" }
+    : {
+        nome: "GitHub Pages",
+        politica: "https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement",
+      },
+
   endereco: {
     logradouro: "R. Primavera, 887",
     bairro: "Rio Branco",
@@ -83,5 +94,6 @@ export const MENSAGENS = {
   creche: "Oi! Queria saber mais sobre a creche para cães.",
   hotel: "Oi! Queria saber sobre o hotel para cães.",
   cuidador: "Oi! Queria saber sobre o serviço de cuidador em casa.",
+  privacidade: "Oi! Quero falar sobre os meus dados pessoais.",
   duvida: "Oi! Tenho uma dúvida sobre a Creche do Cachorrão.",
 } as const;
