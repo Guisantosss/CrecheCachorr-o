@@ -22,11 +22,13 @@ export const EMPRESA = {
   /** Aparecem na página de privacidade quando preenchidos. Copie do cartão do CNPJ. */
   juridico: { razaoSocial: "", cnpj: "" },
 
-  /** Quem guarda o site no ar. A página de privacidade cita: mude aqui se trocar de hospedagem. */
-  hospedagem: {
-    nome: "GitHub Pages",
-    politica: "https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement",
-  },
+  /** Quem guarda o site no ar, citado na página de privacidade. A Cloudflare define CF_PAGES ao montar. */
+  hospedagem: process.env.CF_PAGES
+    ? { nome: "Cloudflare Pages", politica: "https://www.cloudflare.com/pt-br/privacypolicy/" }
+    : {
+        nome: "GitHub Pages",
+        politica: "https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement",
+      },
 
   endereco: {
     logradouro: "R. Primavera, 887",

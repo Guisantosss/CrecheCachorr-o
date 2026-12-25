@@ -10,7 +10,7 @@ Se algo falhar, a versão anterior continua no ar.
 
 Em Settings > Pages, "Source" precisa estar em **GitHub Actions**. Já está feito.
 
-## Usar um domínio próprio
+## Usar um domínio próprio no GitHub Pages
 
 1. Compre o domínio, por exemplo no [Registro.br](https://registro.br).
 2. No painel do domínio, crie um registro `CNAME` de `www` para `guisantosss.github.io`. Para o endereço
@@ -23,17 +23,30 @@ envio. Depois, atualize o link no README e em `URL_SITE`, no arquivo `src/conten
 
 ## Publicar na Cloudflare
 
-O repositório já está pronto para isso: `wrangler.jsonc` diz qual pasta publicar e `public/_headers`
-acrescenta cabeçalhos de segurança que o GitHub Pages não permite.
+Grátis, com endereço `nome-do-projeto.pages.dev`, e aceita domínio próprio depois. O arquivo
+`public/_headers` acrescenta lá cabeçalhos de segurança que o GitHub Pages não permite.
 
-1. No painel da Cloudflare, em Workers & Pages, crie um projeto importando este repositório do GitHub.
-   Use o nome `creche-do-cachorrao`, o comando de build `npm run build` e o de publicação `npx wrangler deploy`.
-2. Nas variáveis de build, crie `NEXT_PUBLIC_SITE_URL` com o endereço final do site, sem barra no fim.
-   Não crie `NEXT_PUBLIC_BASE_PATH`.
-3. Ligue o domínio próprio ao projeto, na parte de domínios.
-4. Em `src/content/empresa.ts`, troque `hospedagem` para a Cloudflare. A página de privacidade cita esse nome.
+1. Em [dash.cloudflare.com](https://dash.cloudflare.com), abra Workers & Pages e clique em "Create application".
+2. No fim da página, escolha "Get started" (ou "Continue to Pages") e "Import an existing Git repository".
+   Se a tela não falar em **Pages**, volte: o outro caminho cria um endereço diferente.
+3. Escolha este repositório e preencha:
+
+   | Campo | Valor |
+   | --- | --- |
+   | Project name | `crechedocachorrao` (vira o endereço, se estiver livre) |
+   | Production branch | `main` |
+   | Build command | `npm run build` |
+   | Build output directory | `out` |
+   | Variável `NEXT_PUBLIC_SITE_URL` | `https://crechedocachorrao.pages.dev` |
+
+4. Clique em "Save and Deploy". Se o endereço criado for outro, corrija a variável e publique de novo.
 5. Com tudo no ar, desligue o GitHub Pages em Settings > Pages e apague `.github/workflows/publicar.yml`,
-   para não ficarem dois sites iguais.
+   para não ficarem dois sites iguais. Atualize também o link no README e em `URL_SITE`.
+
+A página de privacidade passa a citar a Cloudflare sozinha.
+
+**Quando houver domínio próprio:** ligue o domínio na aba "Custom domains" do projeto, troque
+`NEXT_PUBLIC_SITE_URL` pelo endereço novo e publique de novo.
 
 ## Aparecer no Google
 
