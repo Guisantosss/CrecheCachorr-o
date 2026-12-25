@@ -1,4 +1,4 @@
-# Cabeçalhos de segurança na Cloudflare. O GitHub Pages ignora este arquivo.
+# Cabeçalhos de segurança, aplicados pela Cloudflare.
 /*
   Content-Security-Policy: frame-ancestors 'none'
   Strict-Transport-Security: max-age=31536000

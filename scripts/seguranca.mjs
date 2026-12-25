@@ -1,7 +1,7 @@
 /**
  * Põe em cada página de out/ uma política de segurança (CSP): o navegador só roda
  * os scripts que saíram deste build e só carrega arquivos do próprio site.
- * Vai em uma <meta> porque o GitHub Pages não deixa configurar cabeçalhos.
+ * Vai em uma <meta> porque muda a cada build. Os cabeçalhos fixos estão em public/_headers.
  * Roda sozinho depois do build. Ao usar um serviço de fora (mapa, vídeo, contador
  * de visitas), acrescente o endereço dele aqui e na página de privacidade.
  */
