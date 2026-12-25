@@ -14,6 +14,8 @@ Dá para editar direto no GitHub: abra o arquivo, clique no lápis, mude e cliqu
 | Passo a passo da creche | `src/components/Passos.tsx` |
 | História | `src/components/Historia.tsx` |
 | Quais cães aparecem no carrossel, e em que ordem | `src/components/Galeria.tsx` |
+| Política de privacidade | `src/app/privacidade/page.tsx` |
+| Razão social e CNPJ, na política de privacidade | `src/content/empresa.ts`, em `juridico` |
 | Ordem das seções | `src/app/page.tsx` |
 | Título e descrição que aparecem no Google | `src/app/layout.tsx` |
 | Cores e fontes | começo de `src/app/globals.css` |
@@ -40,6 +42,14 @@ Use só fotos da casa, com autorização dos tutores.
 
 Registre a foto em `src/content/midia.ts`, como acima, e acrescente o nome dela na lista `TURMA`
 de `src/components/Galeria.tsx`.
+
+## Antes de pôr um serviço de fora no site
+
+Mapa do Google, vídeo do YouTube, contador de visitas ou formulário mudam o que acontece com os dados
+de quem visita. Primeiro:
+
+1. Atualize o texto e a data em `src/app/privacidade/page.tsx`.
+2. Libere o endereço do serviço em `scripts/seguranca.mjs`. Sem isso, o navegador bloqueia.
 
 ## Atualizar as avaliações
 

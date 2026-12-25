@@ -4,7 +4,12 @@ import { Patinha } from "@/components/Marcas";
 import { LinkTexto } from "@/components/ui";
 import { MENSAGENS, linkWhatsapp } from "@/content/empresa";
 
-export const metadata: Metadata = { title: "Página não encontrada" };
+export const metadata: Metadata = {
+  title: "Página não encontrada",
+  // fora do Google, e sem herdar o endereço da página inicial
+  robots: { index: false, googleBot: { index: false } },
+  alternates: { canonical: null },
+};
 
 export default function NaoEncontrada() {
   return (

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { Marca } from "@/components/Marcas";
 import { LinkTexto, Moldura } from "@/components/ui";
@@ -15,13 +16,22 @@ export function Rodape() {
             <br />
             {EMPRESA.endereco.curto}
           </p>
-          <button
-            type="button"
-            data-animacao
-            className="so-com-js mt-3 min-h-11 cursor-pointer text-sm underline decoration-branco/40 underline-offset-4 hover:text-branco"
-          >
-            Desligar animações
-          </button>
+          <div className="mt-3 flex flex-wrap items-center gap-x-6 text-sm">
+            <Link
+              href="/privacidade"
+              prefetch={false}
+              className="inline-flex min-h-11 items-center underline decoration-branco/40 underline-offset-4 hover:text-branco"
+            >
+              Privacidade
+            </Link>
+            <button
+              type="button"
+              data-animacao
+              className="so-com-js min-h-11 cursor-pointer underline decoration-branco/40 underline-offset-4 hover:text-branco"
+            >
+              Desligar animações
+            </button>
+          </div>
         </div>
         <ul className="grid gap-1">
           <li>

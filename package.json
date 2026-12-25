@@ -8,6 +8,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/imagens.mjs",
     "build": "next build",
+    "postbuild": "node scripts/seguranca.mjs",
     "start": "npx serve out",
     "typecheck": "tsc --noEmit"
   },
