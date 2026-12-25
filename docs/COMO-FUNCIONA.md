@@ -31,8 +31,8 @@ A **política de privacidade** é uma página à parte, em `/privacidade`, com l
 
 - O site é só arquivo pronto: não há servidor, banco de dados, senha nem formulário para atacar.
 - `scripts/seguranca.mjs` põe em cada página uma lista do que o navegador pode carregar (CSP): só os
-  arquivos do próprio site e os scripts que saíram do build. Na Cloudflare, `public/_headers` completa.
-- Na publicação, as ações do GitHub ficam presas a uma versão exata e cada etapa tem só a permissão
+  arquivos do próprio site e os scripts que saíram do build. `public/_headers` completa.
+- As ações do GitHub ficam presas a uma versão exata e cada etapa tem só a permissão
   de que precisa. Todo mês o Dependabot abre um pull request com as atualizações.
 
 ## Animações

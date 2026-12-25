@@ -22,13 +22,8 @@ export const EMPRESA = {
   /** Aparecem na página de privacidade quando preenchidos. Copie do cartão do CNPJ. */
   juridico: { razaoSocial: "", cnpj: "" },
 
-  /** Quem guarda o site no ar, citado na página de privacidade. A Cloudflare define CF_PAGES ao montar. */
-  hospedagem: process.env.CF_PAGES
-    ? { nome: "Cloudflare Pages", politica: "https://www.cloudflare.com/pt-br/privacypolicy/" }
-    : {
-        nome: "GitHub Pages",
-        politica: "https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement",
-      },
+  /** Quem guarda o site no ar. A página de privacidade cita: mude aqui se trocar de hospedagem. */
+  hospedagem: { nome: "Cloudflare Pages", politica: "https://www.cloudflare.com/pt-br/privacypolicy/" },
 
   endereco: {
     logradouro: "R. Primavera, 887",
@@ -76,8 +71,8 @@ export const EMPRESA = {
   },
 } as const;
 
-/** Endereço do site no ar, sem barra no fim. A publicação preenche sozinha (docs/PUBLICAR.md). */
-export const URL_SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://guisantosss.github.io/CrecheCachorr-o";
+/** Endereço do site no ar, sem barra no fim. A variável vem da hospedagem (docs/PUBLICAR.md). */
+export const URL_SITE = process.env.NEXT_PUBLIC_SITE_URL ?? "https://crechedocachorrao.pages.dev";
 
 /** Monta o link do WhatsApp com uma mensagem pronta por contexto. */
 export function linkWhatsapp(mensagem: string): string {

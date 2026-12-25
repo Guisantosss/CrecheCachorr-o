@@ -3,7 +3,7 @@
 Landing page da Creche do Cachorrão: clínica veterinária, creche e hotel para cães em Canoas/RS,
 com a Dra. Nathalie Borges, médica veterinária, à frente.
 
-**No ar em [guisantosss.github.io/CrecheCachorr-o](https://guisantosss.github.io/CrecheCachorr-o/)**
+**No ar em [crechedocachorrao.pages.dev](https://crechedocachorrao.pages.dev)**
 
 ![Topo do site: a logo, a frase "Seu cão em boas mãos." e a foto de um homem abraçado a um golden no gramado](docs/inicio.jpg)
 
@@ -34,7 +34,7 @@ npm run dev        # abre em http://localhost:3000
 ## Feito com
 
 Next.js 15 (exportação estática), React 19, TypeScript e Tailwind CSS 4. As animações são em
-JavaScript puro, sem biblioteca. Hospedado no GitHub Pages.
+JavaScript puro, sem biblioteca. Hospedado na Cloudflare Pages.
 
 ## Licença
 
