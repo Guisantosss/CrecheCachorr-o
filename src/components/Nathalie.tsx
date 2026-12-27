@@ -32,7 +32,7 @@ export function Nathalie() {
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Botao href={linkWhatsapp(MENSAGENS.clinica)} tom="claro" whatsapp>
+              <Botao href={linkWhatsapp(MENSAGENS.consultorio)} tom="claro" whatsapp>
                 Agendar atendimento
               </Botao>
               <PerfilInstagram href={EMPRESA.redes.instagramNathalie} />

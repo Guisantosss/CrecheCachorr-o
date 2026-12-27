@@ -2,7 +2,7 @@
   "name": "creche-do-cachorrao",
   "version": "1.0.0",
   "private": true,
-  "description": "Landing page da Creche do Cachorrão: clínica veterinária, creche e hotel para cães em Canoas/RS.",
+  "description": "Landing page da Creche do Cachorrão: consultório veterinário, creche e hotel para cães em Canoas/RS.",
   "scripts": {
     "predev": "node scripts/imagens.mjs",
     "dev": "next dev",

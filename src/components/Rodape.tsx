@@ -12,9 +12,11 @@ export function Rodape() {
         <Image src="/img/logo-creche-clara.png" alt="Creche do Cachorrão" width={420} height={537} sizes="180px" className="h-52 w-auto self-start" />
         <div className="text-branco/75">
           <p>
-            Clínica veterinária, creche e hotel para cães
+            Consultório veterinário, creche e hotel para cães
             <br />
             {EMPRESA.endereco.curto}
+            <br />
+            CNPJ {EMPRESA.juridico.cnpj}
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-x-6 text-sm">
             <Link

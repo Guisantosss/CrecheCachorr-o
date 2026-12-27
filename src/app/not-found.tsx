@@ -17,7 +17,7 @@ export default function NaoEncontrada() {
       <Patinha className="size-14 text-broto" />
       <h1 className="text-[clamp(2.6rem,7vw,6rem)]">Essa página fugiu do pátio.</h1>
       <p className="max-w-[28rem] text-lg text-branco/80">
-        O endereço não existe ou mudou. No início você encontra a clínica, a creche e o hotel.
+        O endereço não existe ou mudou. No início você encontra o consultório, a creche e o hotel.
       </p>
       <div className="flex flex-wrap items-center gap-x-7 gap-y-3">
         <Link

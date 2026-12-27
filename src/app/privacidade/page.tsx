@@ -8,7 +8,7 @@ import { Botao, LinkTexto, Moldura } from "@/components/ui";
 import { EMPRESA, MENSAGENS, URL_SITE, linkWhatsapp } from "@/content/empresa";
 
 /** Mude a data sempre que o texto mudar. */
-const ATUALIZADA_EM = "25 de dezembro de 2026";
+const ATUALIZADA_EM = "27 de dezembro de 2026";
 
 const TITULO = "Política de privacidade";
 const DESCRICAO = "Como a Creche do Cachorrão cuida dos seus dados neste site e no atendimento pelo WhatsApp.";

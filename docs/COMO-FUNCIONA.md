@@ -15,9 +15,9 @@ src/lib/             animações e endereço das imagens
 ## A página
 
 1. **Topo**: banner com a logo, "Seu cão em boas mãos.", WhatsApp e nota do Google
-2. **Frase**: por que clínica, creche e hotel ficam na mesma casa
+2. **Frase**: por que consultório, creche e hotel ficam na mesma casa
 3. **Dra. Nathalie** (`#sobre`): CRMV, o que ela atende e vacinação (`#vacinas`)
-4. **Serviços** (`#clinica`, `#creche`, `#hotel`) e o cuidador em casa
+4. **Serviços** (`#consultorio`, `#creche`, `#hotel`) e o cuidador em casa
 5. **O espaço** (`#local`)
 6. **A turma** (`#turma`): carrossel automático, com arrastar, setas do teclado e botão de pausa
 7. **Convite** para a creche e **passo a passo** (`#como-comecar`)
@@ -58,7 +58,7 @@ andou na tela e escreve esse valor, de 0 a 1, na variável `--p`. O que se move,
 
 - **Cores e letra**: branco, o verde e o marrom da logo, dourado nas estrelas e um tom de mel.
   Red Hat Display nos títulos e Red Hat Text no texto.
-- **Só cães**: a clínica não atende gatos. Eles aparecem apenas no desenho da logo.
+- **Só cães**: o consultório não atende gatos. Eles aparecem apenas no desenho da logo.
 - **Nada inventado**: preço, prazo e procedimento que não foram informados vão para o WhatsApp.
 - **Dados para o Google** não incluem a nota, porque ele não aceita que a própria empresa marque
   avaliações sobre si mesma.

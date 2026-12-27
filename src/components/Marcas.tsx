@@ -16,7 +16,7 @@ export function Marca({ nome, className }: { nome: keyof typeof TRACOS; classNam
   );
 }
 
-/** A patinha da faixa que já existe na porta da clínica. */
+/** A patinha da faixa que já existe na porta do consultório. */
 export function Patinha({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={cn("shrink-0", className)}>

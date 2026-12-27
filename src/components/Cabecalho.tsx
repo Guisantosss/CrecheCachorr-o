@@ -5,7 +5,7 @@ import { Botao, Moldura } from "@/components/ui";
 import { EMPRESA, MENSAGENS, linkWhatsapp } from "@/content/empresa";
 
 const NAVEGACAO = [
-  { rotulo: "Clínica", href: "#clinica" },
+  { rotulo: "Consultório", href: "#consultorio" },
   { rotulo: "Creche", href: "#creche" },
   { rotulo: "Hotel", href: "#hotel" },
   { rotulo: "Dra. Nathalie", href: "#sobre" },
