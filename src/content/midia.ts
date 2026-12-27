@@ -13,7 +13,7 @@ export const MIDIA = {
     src: "/img/hero-banner.jpg",
     alt: "Homem de cabelo grisalho sorrindo, agachado no gramado, abraçado a um golden e cercado por outros cães",
   },
-  clinica: {
+  consultorio: {
     src: "/img/nathalie-filhotes.jpg",
     alt: "Dra. Nathalie, de luvas, segura dois filhotes recém-nascidos junto ao rosto",
   },
@@ -27,7 +27,7 @@ export const MIDIA = {
   },
   nathalie: {
     src: "/img/nathalie-porta.jpg",
-    alt: "Dra. Nathalie Borges sorrindo na frente da clínica, com o nome dela e os serviços escritos na porta",
+    alt: "Dra. Nathalie Borges sorrindo na frente do consultório, com o nome dela e os serviços escritos na porta",
   },
   nathalieAmigos: {
     src: "/img/nathalie-amigos.jpg",

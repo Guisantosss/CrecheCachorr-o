@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* CRECHE DO CACHORRÃO
-   Branco de clínica, o verde e o marrom do logotipo. O dourado fica nas estrelas, e o mel, que vem dele, aquece dois trechos. */
+   Branco de consultório, o verde e o marrom do logotipo. O dourado fica nas estrelas, e o mel, que vem dele, aquece dois trechos. */
 @theme {
   --color-branco: #ffffff;
   --color-nevoa: #f0f5ec;

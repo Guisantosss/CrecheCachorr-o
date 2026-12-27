@@ -5,8 +5,8 @@ import { MENSAGENS } from "@/content/empresa";
  * Sem preço, procedimento ou prazo: o que não foi informado vai para o WhatsApp.
  */
 export type Servico = {
-  /** Âncora da seção (#clinica) e chave da foto em midia.ts. */
-  id: "clinica" | "creche" | "hotel";
+  /** Âncora da seção (#consultorio) e chave da foto em midia.ts. */
+  id: "consultorio" | "creche" | "hotel";
   nome: string;
   promessa: string;
   descricao: string;
@@ -16,13 +16,13 @@ export type Servico = {
 
 export const SERVICOS: Servico[] = [
   {
-    id: "clinica",
-    nome: "Clínica veterinária",
+    id: "consultorio",
+    nome: "Consultório veterinário",
     promessa: "Saúde acompanhada por quem já conhece o seu cão.",
     descricao:
       "Consultas, vacinas, exames e cirurgias para cães, com a Dra. Nathalie. Você conta o que notou e sai sabendo qual é o próximo passo.",
     cta: "Agendar atendimento",
-    mensagem: MENSAGENS.clinica,
+    mensagem: MENSAGENS.consultorio,
   },
   {
     id: "creche",

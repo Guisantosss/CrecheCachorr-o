@@ -1,6 +1,6 @@
 # Creche do Cachorrão
 
-Landing page da Creche do Cachorrão: clínica veterinária, creche e hotel para cães em Canoas/RS,
+Landing page da Creche do Cachorrão: consultório veterinário, creche e hotel para cães em Canoas/RS,
 com a Dra. Nathalie Borges, médica veterinária, à frente.
 
 **No ar em [crechedocachorrao.pages.dev](https://crechedocachorrao.pages.dev)**

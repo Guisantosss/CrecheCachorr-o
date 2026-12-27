@@ -24,8 +24,9 @@ const dadosEstruturados = {
   "@type": ["LocalBusiness", "VeterinaryCare"],
   "@id": `${URL_SITE}/#creche-do-cachorrao`,
   name: EMPRESA.nome,
+  taxID: EMPRESA.juridico.cnpj,
   description:
-    "Clínica veterinária, creche e hotel para cães em Canoas/RS, sob responsabilidade da médica veterinária Dra. Nathalie Borges.",
+    "Consultório veterinário, creche e hotel para cães em Canoas/RS, sob responsabilidade da médica veterinária Dra. Nathalie Borges.",
   url: `${URL_SITE}/`,
   image: `${URL_SITE}/opengraph-image.jpg`,
   telephone: EMPRESA.telefone.e164,

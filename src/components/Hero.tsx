@@ -45,14 +45,14 @@ export function Hero() {
         </h1>
 
         <p className="surgir mt-4 max-w-[25rem] deitado:mt-2 deitado:text-base text-lg text-branco/90 lg:mt-6 lg:text-xl" style={atraso(720)}>
-          Creche, hotel e clínica em Canoas, com uma médica veterinária à frente: a Dra. Nathalie Borges.
+          Creche, hotel e consultório veterinário em Canoas, com uma médica veterinária à frente: a Dra. Nathalie Borges.
         </p>
 
         <div className="surgir mt-6 flex deitado:mt-3 flex-wrap items-center gap-x-5 gap-y-1 sm:gap-x-7 lg:mt-8" style={atraso(840)}>
           <Botao href={linkWhatsapp(MENSAGENS.geral)} tom="claro" whatsapp>
             Falar no WhatsApp
           </Botao>
-          <LinkTexto href="#clinica">Ver os serviços</LinkTexto>
+          <LinkTexto href="#consultorio">Ver os serviços</LinkTexto>
         </div>
 
         <a

@@ -17,10 +17,10 @@ const fonteTexto = Red_Hat_Text({
   display: "swap",
 });
 
-const TITULO = "Clínica veterinária, creche e hotel para cães em Canoas | Creche do Cachorrão";
+const TITULO = "Consultório veterinário, creche e hotel para cães em Canoas | Creche do Cachorrão";
 
 const DESCRICAO =
-  "Clínica veterinária, creche e hotel para cães em Canoas/RS, no mesmo lugar, com a Dra. Nathalie Borges, médica veterinária. Nota 4,7 no Google.";
+  "Consultório veterinário, creche e hotel para cães em Canoas/RS, no mesmo lugar, com a Dra. Nathalie Borges, médica veterinária. Nota 4,7 no Google.";
 
 export const metadata: Metadata = {
   // Só o domínio: o Next já põe a pasta do site (basePath) nas imagens.
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   applicationName: EMPRESA.nome,
   alternates: { canonical: `${URL_SITE}/` },
   keywords: [
-    "clínica veterinária em Canoas",
+    "consultório veterinário em Canoas",
     "médica veterinária em Canoas",
     "creche para cães em Canoas",
     "hotel para cães Canoas",

@@ -1,7 +1,7 @@
 import { Janela, Moldura } from "@/components/ui";
 
 const TEXTO =
-  "Quem convive com o seu cão percebe cedo quando algo muda. Por isso, aqui, a clínica, a creche e o hotel ficam na mesma casa.";
+  "Quem convive com o seu cão percebe cedo quando algo muda. Por isso, aqui, o consultório, a creche e o hotel ficam na mesma casa.";
 
 const PALAVRAS = TEXTO.split(" ");
 

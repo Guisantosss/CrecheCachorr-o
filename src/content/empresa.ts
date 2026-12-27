@@ -5,11 +5,12 @@
  * PROCEDÊNCIA DE CADA DADO (não adicione nada sem origem):
  * - endereço, telefone, serviços ......... cadastro da empresa
  * - nota 4,7 e 130 avaliações ............ perfil no Google (24/12/2026)
+ * - CNPJ ................................ informado pelo Guilherme (27/12/2026)
  * - coordenadas .......................... redirecionamento do link do Google Maps
  * - horário .............................. perfil no Google (24/12/2026)
  * - cuidador em casa ..................... peça de campanha fornecida pela empresa
  * - CRMV, sobrenome e Instagrams .......... perfis @tatabborges.vet e @creche_do_cachorrao
- * - consultas, vacinas, exames, cirurgias . porta da clínica, em foto do Instagram
+ * - consultas, vacinas, exames, cirurgias . porta do consultório, em foto do Instagram
  * - mais de 500 m² e grama natural ........ post fixado "Por que escolher a creche"
  */
 
@@ -19,8 +20,8 @@ export const EMPRESA = {
   cargoResponsavel: "Médica veterinária",
   crmv: "23659",
 
-  /** Aparecem na página de privacidade quando preenchidos. Copie do cartão do CNPJ. */
-  juridico: { razaoSocial: "", cnpj: "" },
+  /** O CNPJ aparece no rodapé e na privacidade. A razão social, só na privacidade, quando preenchida. */
+  juridico: { razaoSocial: "", cnpj: "46.328.619/0001-20" },
 
   /** Quem guarda o site no ar. A página de privacidade cita: mude aqui se trocar de hospedagem. */
   hospedagem: { nome: "Cloudflare Pages", politica: "https://www.cloudflare.com/pt-br/privacypolicy/" },
@@ -84,7 +85,7 @@ export const MENSAGENS = {
   geral: "Oi! Vi o site da Creche do Cachorrão e queria saber mais.",
   convite: "Oi! Quero conhecer a creche para o meu cão.",
   visita: "Oi! Gostaria de levar meu cão para conhecer a Creche do Cachorrão.",
-  clinica: "Oi! Queria falar sobre um atendimento veterinário para o meu cão.",
+  consultorio: "Oi! Queria falar sobre um atendimento veterinário para o meu cão.",
   vacina: "Oi! Queria agendar uma vacina para o meu cão.",
   creche: "Oi! Queria saber mais sobre a creche para cães.",
   hotel: "Oi! Queria saber sobre o hotel para cães.",

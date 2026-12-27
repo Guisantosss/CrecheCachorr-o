@@ -8,14 +8,14 @@ Dá para editar direto no GitHub: abra o arquivo, clique no lápis, mude e cliqu
 | Preciso mudar | Arquivo |
 | --- | --- |
 | Telefone, endereço, horário, nota do Google, Instagram, mensagens do WhatsApp | `src/content/empresa.ts` |
-| Textos da clínica, da creche, do hotel e do cuidador | `src/content/servicos.ts` |
+| Textos do consultório, da creche, do hotel e do cuidador | `src/content/servicos.ts` |
 | Avaliações | `src/content/depoimentos.ts` |
 | Fotos e as descrições delas | `imagens/` e `src/content/midia.ts` |
 | Passo a passo da creche | `src/components/Passos.tsx` |
 | História | `src/components/Historia.tsx` |
 | Quais cães aparecem no carrossel, e em que ordem | `src/components/Galeria.tsx` |
 | Política de privacidade | `src/app/privacidade/page.tsx` |
-| Razão social e CNPJ, na política de privacidade | `src/content/empresa.ts`, em `juridico` |
+| CNPJ (rodapé e privacidade) e razão social (só privacidade) | `src/content/empresa.ts`, em `juridico` |
 | Ordem das seções | `src/app/page.tsx` |
 | Título e descrição que aparecem no Google | `src/app/layout.tsx` |
 | Cores e fontes | começo de `src/app/globals.css` |
