@@ -38,8 +38,11 @@ O Google pode levar de dias a semanas para mostrar um site novo.
 
 ## Endereço antigo
 
-`guisantosss.github.io/CrecheCachorr-o` só leva para o endereço novo. A página está em
-`endereco-antigo/` e é publicada por `.github/workflows/endereco-antigo.yml`.
+`guisantosss.github.io/CrecheCachorr-o` só leva para o endereço novo. Como o repositório mudou de nome,
+essa página agora fica no repositório [guisantosss.github.io](https://github.com/Guisantosss/guisantosss.github.io).
+
+A pasta `endereco-antigo/`, publicada por `.github/workflows/endereco-antigo.yml`, faz o mesmo em
+`guisantosss.github.io/site-creche-do-cachorrao`.
 
 ## Outra hospedagem
 
